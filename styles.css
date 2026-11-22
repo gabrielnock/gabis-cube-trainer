@@ -118,6 +118,10 @@ body::after {
   gap: 0.55rem 0.75rem;
   align-items: center;
 }
+.toolbar-top .case-search {
+  margin-left: auto;
+  flex: 0 1 13rem;
+}
 .toolbar-sep {
   height: 1px;
   margin: 0.75rem 0 0.7rem;
@@ -402,7 +406,7 @@ body:not([data-trainer="f2l"]) .f2l-only {
 }
 .case-search-option {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.55rem;
   width: 100%;
   border: 0;
@@ -410,13 +414,30 @@ body:not([data-trainer="f2l"]) .f2l-only {
   background: transparent;
   color: var(--ink);
   text-align: left;
-  padding: 0.4rem 0.55rem;
+  padding: 0.35rem 0.55rem;
   cursor: pointer;
   font: inherit;
 }
 .case-search-option:hover,
 .case-search-option.is-active {
   background: var(--mist);
+}
+.case-search-thumb-wrap {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 7px;
+  background: var(--cream, #f7f4ec);
+  border: 1px solid var(--dove, rgba(66, 70, 86, 0.22));
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+}
+.case-search-thumb-wrap .case-search-thumb,
+.case-search-thumb {
+  width: 1.7rem;
+  height: 1.7rem;
+  display: block;
 }
 .case-search-no {
   flex-shrink: 0;
@@ -429,6 +450,7 @@ body:not([data-trainer="f2l"]) .f2l-only {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: 700;
 }
 .case-search-group {
   flex-shrink: 0;
@@ -1009,7 +1031,8 @@ main { padding: 1.25rem 1rem 3.5rem; max-width: 1140px; margin: 0 auto; }
   color: var(--anthracite);
   flex: 1;
 }
-.case-no {
+.case-no,
+.case-prob {
   font-size: calc(8pt + 1pt);
   font-weight: 300;
   line-height: 1;
@@ -1020,6 +1043,9 @@ main { padding: 1.25rem 1rem 3.5rem; max-width: 1140px; margin: 0 auto; }
   padding: 0.55mm 1.5mm;
   flex-shrink: 0;
   box-shadow: 2px 2px 3px rgba(42,46,51,0.08);
+}
+.case-prob {
+  font-variant-numeric: tabular-nums;
 }
 .diagram-tools {
   display: flex;
@@ -2171,6 +2197,11 @@ body.practice-mode .side-nav-section.practice-only:not([hidden]) {
   font-weight: 300;
   letter-spacing: -0.04em;
 }
+.pll-arrows-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: block;
+}
 #f2l-root > .group-section {
   margin-bottom: 5rem;
 }
@@ -2227,7 +2258,11 @@ body.practice-mode .side-nav-section.practice-only:not([hidden]) {
   min-width: 7.6rem;
 }
 .f2l-case.status-open .status-panel { display: flex; }
-.f2l-card .setup-box { margin-top: 0; padding-right: 1.8rem; }
+.f2l-card .setup-box {
+  margin-top: 0;
+  padding-right: 1.8rem;
+  background: var(--cream);
+}
 .f2l-card .diagram {
   margin: 0.4mm auto 0.6mm;
   padding: 0;
@@ -2661,7 +2696,8 @@ body::after {
   color: var(--spice-ink);
   line-height: 1.05;
 }
-.case-no {
+.case-no,
+.case-prob {
   font-weight: 300;
   border-width: 2.5px;
   border-color: var(--spice-blue-2);
@@ -2930,6 +2966,11 @@ body:not([data-trainer="pll"]) .pll-only {
   overflow: visible;
   text-overflow: unset;
   align-items: flex-start;
+}
+#trainer-pll .setup-box .inline-value {
+  font-size: calc(11.5pt + 1pt);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
 }
 #trainer-pll .recog-box {
   margin-top: 1.6mm;
