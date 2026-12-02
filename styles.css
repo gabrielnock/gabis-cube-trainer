@@ -2967,6 +2967,7 @@ body:not([data-trainer="pll"]) .pll-only {
   text-overflow: unset;
   align-items: flex-start;
 }
+#trainer-oll .setup-box .inline-value,
 #trainer-pll .setup-box .inline-value {
   font-size: calc(11.5pt + 1pt);
   line-height: 1.35;
