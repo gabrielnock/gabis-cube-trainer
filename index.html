@@ -200,7 +200,7 @@
         </div>
       </div>
       <button type="button" class="side-nav-tab" id="btn-side-nav" aria-expanded="false" aria-controls="side-nav-panel" title="Groups (G)" aria-label="Show groups panel">
-        <i class="fa-solid fa-caret-right" aria-hidden="true" data-side-nav-caret></i>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </aside>
     <div class="app-mains">
@@ -2257,7 +2257,6 @@ function computeAlgOrder(raw, max = 1260) {
     const panel = document.getElementById("side-nav");
     const panelInner = document.getElementById("side-nav-panel");
     const btn = document.getElementById("btn-side-nav");
-    const caret = btn && btn.querySelector("[data-side-nav-caret]");
     if (!panel || !btn) return;
     const on = !!open;
     document.body.classList.toggle("side-nav-open", on);
@@ -2271,10 +2270,6 @@ function computeAlgOrder(raw, max = 1260) {
     btn.setAttribute("aria-expanded", on ? "true" : "false");
     btn.setAttribute("aria-label", copy.label);
     btn.title = copy.title;
-    if (caret) {
-      caret.classList.toggle("fa-caret-right", !on);
-      caret.classList.toggle("fa-caret-left", on);
-    }
     if (!opts || opts.persist !== false) {
       try {
         const prev = readPrefs();

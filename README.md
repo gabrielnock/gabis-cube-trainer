@@ -79,7 +79,8 @@ Easy inserts live with the F2L store and are included in the export settings.
 | `svg-cache/f2l/*.svg` | The 77 F2L diagrams. OLL and PLL diagrams are drawn inside the page |
 | `favicon.svg`, `apple-touch-icon.png` | Icons |
 | `package.json` | `npm start` and `npm run open` |
+| `phone-offline/` | One frozen copy of this page with fonts and icons included, for a phone with no internet |
 
-Fonts and icons load from the network (Roboto Slab and Font Awesome). The cube cases do not.
+Fonts and icons load from the network (Roboto Slab and Font Awesome). The cube cases do not. The copy in `phone-offline/` does not.
 
 Do not add a generator that writes `index.html`. Change the page itself.
