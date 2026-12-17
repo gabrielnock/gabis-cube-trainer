@@ -120,7 +120,7 @@ body::after {
 }
 .toolbar-top .case-search {
   margin-left: auto;
-  flex: 0 1 13rem;
+  flex: 0 1 15.5rem;
 }
 .toolbar-sep {
   height: 1px;
@@ -552,7 +552,7 @@ body:not([data-trainer="f2l"]) .f2l-only {
   box-shadow: none;
   transform: none;
   visibility: visible;
-  pointer-events: auto;
+  pointer-events: none;
 }
 .side-nav-panel {
   display: flex;
@@ -608,17 +608,19 @@ body.side-nav-open .side-nav-panel {
 }
 .side-nav-tab {
   flex: 0 0 auto;
-  align-self: stretch;
+  align-self: flex-start;
   width: 1.35rem;
-  min-height: 4.5rem;
-  margin: 0;
+  height: 2.85rem;
+  min-height: 0;
+  margin: 0.7rem 0 0;
   padding: 0;
   border: 1px solid rgba(86, 105, 150, 0.28);
   border-radius: 0 10px 10px 0;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.55);
   color: rgba(66, 70, 86, 0.72);
   box-shadow: none;
   cursor: pointer;
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -641,7 +643,7 @@ body.side-nav-open .side-nav-panel {
   border-color: rgba(86, 105, 150, 0.42);
 }
 .side-nav-tab i {
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   line-height: 1;
 }
 .side-nav-anchors.anchors {
@@ -2080,7 +2082,7 @@ body.practice-mode .side-nav-section.practice-only:not([hidden]) {
   .f2l-insert-label .lbl-full { display: none; }
   .f2l-insert-label .lbl-short { display: inline; }
   .nav-chip { flex-shrink: 0; min-height: 2rem; display: inline-flex; align-items: center; }
-  .case-search { max-width: 9.5rem; min-width: 6.5rem; }
+  .case-search { max-width: 12.5rem; min-width: 8.5rem; }
   main {
     padding: 1rem max(0.75rem, env(safe-area-inset-left)) calc(2.5rem + env(safe-area-inset-bottom));
     padding-right: max(0.75rem, env(safe-area-inset-right));
@@ -2102,7 +2104,8 @@ body.practice-mode .side-nav-section.practice-only:not([hidden]) {
     margin-right: 0;
   }
   body.practice-mode #trainer-oll .card,
-  body.practice-mode #trainer-pll .card {
+  body.practice-mode #trainer-pll .card,
+  body.practice-mode #trainer-oll2 .card {
     width: 100%;
     max-width: none;
     height: auto;
@@ -2122,15 +2125,16 @@ body.practice-mode .side-nav-section.practice-only:not([hidden]) {
   }
   .case-search {
     flex: 0 0 auto;
-    max-width: 5.6rem;
-    min-width: 4.6rem;
+    max-width: 7.4rem;
+    min-width: 6.2rem;
     padding: 0.24rem 0.5rem;
   }
   .case-search input[type="search"] {
     font-size: 0.82rem;
   }
   #trainer-oll .case-row.status-open .status-panel,
-  #trainer-pll .case-row.status-open .status-panel {
+  #trainer-pll .case-row.status-open .status-panel,
+  #trainer-oll2 .case-row.status-open .status-panel {
     width: 100%;
   }
 }
@@ -2403,6 +2407,23 @@ body::after {
   box-shadow: none;
   font-weight: 700;
 }
+.trainer-tab {
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .trainer-tabs.sheet-tabs {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .trainer-tab {
+    padding: 0.4rem 0.72rem 0.46rem;
+    min-width: 0;
+    font-size: calc(0.78rem + 1pt);
+  }
+  .trainer-tab-oll2 {
+    margin-left: 0.45rem;
+  }
+}
 .toolbar .toolbar-controls {
   margin: 0 -1rem;
   padding: 0.75rem 1rem 0.9rem;
@@ -2498,19 +2519,19 @@ body::after {
 }
 .side-nav-tab {
   border-color: rgba(86, 105, 150, 0.28);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.55);
   color: rgba(58, 79, 120, 0.7);
   box-shadow: none;
 }
 .side-nav-tab:hover,
 .side-nav-tab[aria-expanded="true"]:hover {
-  background: #f3f5fa;
+  background: rgba(255, 255, 255, 0.86);
   color: var(--spice-blue-0);
   border-color: rgba(86, 105, 150, 0.42);
   box-shadow: none;
 }
 .side-nav-tab[aria-expanded="true"] {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.55);
   color: rgba(58, 79, 120, 0.7);
   border-color: rgba(86, 105, 150, 0.28);
   box-shadow: none;
@@ -2929,6 +2950,54 @@ body::after {
 body:not([data-trainer="pll"]) .pll-only {
   display: none !important;
 }
+body:not([data-trainer="oll2"]) .oll2-only,
+body:not([data-trainer="oll2"]) .case-search-2x2 {
+  display: none !important;
+}
+body[data-trainer="oll2"] .case-search-3x3 {
+  display: none !important;
+}
+.trainer-tab-oll2 {
+  margin-left: 0.85rem;
+}
+.diagram {
+  position: relative;
+}
+.oll2-analogue {
+  position: absolute;
+  right: -7mm;
+  bottom: 1.4mm;
+  width: 13mm;
+  line-height: 0;
+  pointer-events: auto;
+}
+.diagram .oll2-analogue .cube-svg,
+.oll2-analogue-svg {
+  width: 13mm;
+  height: auto;
+  display: block;
+  background: #f7f8fb;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(46, 51, 64, 0.28);
+}
+.filter-chip[data-oll2-filter="red"] .pip { background: var(--status-red); }
+.filter-chip[data-oll2-filter="orange"] .pip { background: var(--status-orange); }
+.filter-chip[data-oll2-filter="green"] .pip { background: var(--status-green); }
+.filter-chip.is-on[data-oll2-filter="red"],
+.toolbar .filter-chip.is-on[data-oll2-filter="red"] {
+  background: var(--status-red-soft);
+  box-shadow: none;
+}
+.filter-chip.is-on[data-oll2-filter="orange"],
+.toolbar .filter-chip.is-on[data-oll2-filter="orange"] {
+  background: var(--status-orange-soft);
+  box-shadow: none;
+}
+.filter-chip.is-on[data-oll2-filter="green"],
+.toolbar .filter-chip.is-on[data-oll2-filter="green"] {
+  background: var(--status-green-soft);
+  box-shadow: none;
+}
 .filter-chip[data-pll-filter="red"] .pip { background: var(--status-red); }
 .filter-chip[data-pll-filter="orange"] .pip { background: var(--status-orange); }
 .filter-chip[data-pll-filter="green"] .pip { background: var(--status-green); }
@@ -3124,7 +3193,8 @@ body.pll-show-arrows #trainer-pll .pll-arrows {
     padding-right: max(0.15rem, env(safe-area-inset-right, 0px));
   }
   body.practice-mode #trainer-oll .card,
-  body.practice-mode #trainer-pll .card {
+  body.practice-mode #trainer-pll .card,
+  body.practice-mode #trainer-oll2 .card {
     width: 100%;
     max-width: none;
     height: auto;
@@ -3133,14 +3203,16 @@ body.pll-show-arrows #trainer-pll .pll-arrows {
     padding: 0 2.6mm 3.2mm;
   }
   body.practice-mode #trainer-oll .card-header,
-  body.practice-mode #trainer-pll .card-header {
+  body.practice-mode #trainer-pll .card-header,
+  body.practice-mode #trainer-oll2 .card-header {
     margin-left: -2.6mm;
     margin-right: -2.6mm;
     padding-left: 2.6mm;
     padding-right: 2.6mm;
   }
   #trainer-oll .group-section,
-  #trainer-pll .group-section {
+  #trainer-pll .group-section,
+  #trainer-oll2 .group-section {
     margin-bottom: 1.35rem;
     padding: 0;
     background: transparent;

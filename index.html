@@ -19,10 +19,15 @@
     <div class="toolbar-top">
       <div class="brand"><img class="brand-mark" src="favicon.svg" width="27" height="27" alt="" /><span class="brand-text">Gabis Cube Trainer</span></div>
       <span id="save-stamp"></span>
-      <label class="case-search browse-only" title="Jump to case (J)">
+      <label class="case-search case-search-3x3 browse-only" title="Jump to 3x3 case (J)">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" id="global-case-search" placeholder="Jump to case…" autocomplete="off" spellcheck="false" aria-label="Jump to case" title="Jump to case (J)" aria-expanded="false" aria-controls="global-case-search-results" aria-autocomplete="list" />
+        <input type="search" id="global-case-search" placeholder="Jump to 3x3 case" autocomplete="off" spellcheck="false" aria-label="Jump to 3x3 case" title="Jump to 3x3 case (J)" aria-expanded="false" aria-controls="global-case-search-results" aria-autocomplete="list" />
         <div class="case-search-results" id="global-case-search-results" hidden role="listbox"></div>
+      </label>
+      <label class="case-search case-search-2x2 browse-only" title="Jump to 2x2 case (J)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="oll2-case-search" placeholder="Jump to 2x2 case" autocomplete="off" spellcheck="false" aria-label="Jump to 2x2 case" title="Jump to 2x2 case (J)" aria-expanded="false" aria-controls="oll2-case-search-results" aria-autocomplete="list" />
+        <div class="case-search-results" id="oll2-case-search-results" hidden role="listbox"></div>
       </label>
       <div class="actions" id="actions-menu">
         <button type="button" class="tool-btn browse-only" id="btn-notation" aria-label="Cube notation" title="Notation">
@@ -44,6 +49,7 @@
       <button type="button" class="trainer-tab" role="tab" id="tab-f2l" data-trainer="f2l" aria-selected="false" aria-controls="trainer-f2l" tabindex="-1" title="F2L (F)">F2L</button>
       <button type="button" class="trainer-tab is-active" role="tab" id="tab-oll" data-trainer="oll" aria-selected="true" aria-controls="trainer-oll" title="OLL (O)">OLL</button>
       <button type="button" class="trainer-tab" role="tab" id="tab-pll" data-trainer="pll" aria-selected="false" aria-controls="trainer-pll" tabindex="-1" title="PLL (P)">PLL</button>
+      <button type="button" class="trainer-tab trainer-tab-oll2" role="tab" id="tab-oll2" data-trainer="oll2" aria-selected="false" aria-controls="trainer-oll2" tabindex="-1" title="2x2 OLL (2)">2x2 OLL</button>
     </nav>
     <div class="toolbar-controls browse-only">
       <div class="filter-row oll-only">
@@ -69,6 +75,13 @@
           <button type="button" class="btn filter-chip pll-trait-chip" data-pll-trait-filter="bar"><svg class="pll-trait-icon" viewBox="0 0 17 12" aria-hidden="true"><rect x="0.5" y="3.5" width="5" height="5"/><rect x="6.5" y="3.5" width="5" height="5"/><rect class="pll-trait-cell-empty" x="12.85" y="3.85" width="4.3" height="4.3"/></svg><span class="lbl-full"> Bar </span><span class="lbl-short"> Bar </span><span class="n" data-pll-trait-count="bar">0</span></button>
           <button type="button" class="btn filter-chip pll-trait-chip" data-pll-trait-filter="headlights"><svg class="pll-trait-icon" viewBox="0 0 17 12" aria-hidden="true"><rect x="0.5" y="3.5" width="5" height="5"/><rect class="pll-trait-cell-empty" x="6.85" y="3.85" width="4.3" height="4.3"/><rect x="12.5" y="3.5" width="5" height="5"/></svg><span class="lbl-full"> Headlights </span><span class="lbl-short"> Lights </span><span class="n" data-pll-trait-count="headlights">0</span></button>
           <button type="button" class="btn filter-chip pll-trait-chip" data-pll-trait-filter="no-order"><svg class="pll-trait-icon" viewBox="0 0 17 12" aria-hidden="true"><rect class="pll-trait-cell-empty" x="0.85" y="3.85" width="4.3" height="4.3"/><rect class="pll-trait-cell-empty" x="6.85" y="3.85" width="4.3" height="4.3"/><rect class="pll-trait-cell-empty" x="12.85" y="3.85" width="4.3" height="4.3"/></svg><span class="lbl-full"> No pattern </span><span class="lbl-short"> None </span><span class="n" data-pll-trait-count="no-order">0</span></button>
+        </div>
+      </div>
+      <div class="filter-row oll2-only">
+        <div class="filters" aria-label="2x2 OLL status filter">
+          <button type="button" class="btn filter-chip" data-oll2-filter="red"><span class="pip"></span><span class="lbl-full"> Not learned </span><span class="lbl-short"> Not </span><span class="n" data-oll2-count="red">0</span></button>
+          <button type="button" class="btn filter-chip" data-oll2-filter="orange"><span class="pip"></span><span class="lbl-full"> Learning </span><span class="lbl-short"> Learn </span><span class="n" data-oll2-count="orange">0</span></button>
+          <button type="button" class="btn filter-chip" data-oll2-filter="green"><span class="pip"></span><span class="lbl-full"> Learned </span><span class="lbl-short"> Done </span><span class="n" data-oll2-count="green">0</span></button>
         </div>
       </div>
     </div>
@@ -147,6 +160,13 @@
           <div class="side-nav-sep" aria-hidden="true"></div>
           <button type="button" class="btn btn-primary side-nav-practice" id="btn-pll-practice" aria-pressed="false" title="Practice selected cases">Practice</button>
         </div>
+        <div class="side-nav-section oll2-only browse-only">
+          <nav class="anchors side-nav-anchors" id="oll2-anchors" aria-label="2x2 OLL groups" title="Jump groups · Ctrl+↑ / Ctrl+↓">
+            <a class="nav-chip" href="#oll2" data-oll2-group="oll2"><span class="nav-chip-top"><span class="nav-chip-label">2x2 OLL</span><span class="nav-chip-count" data-nav-count>0</span></span><span class="nav-chip-bar" aria-hidden="true"><span class="nav-chip-seg red" data-seg="red"></span><span class="nav-chip-seg orange" data-seg="orange"></span><span class="nav-chip-seg green" data-seg="green"></span></span></a>
+          </nav>
+          <div class="side-nav-sep" aria-hidden="true"></div>
+          <button type="button" class="btn btn-primary side-nav-practice" id="btn-oll2-practice" aria-pressed="false" title="Practice selected cases">Practice</button>
+        </div>
         <div class="side-nav-section oll-only practice-only" id="practice-picker" hidden>
           <div class="practice-picker">
             <div class="practice-picker-status" role="group" aria-label="Practice statuses">
@@ -198,6 +218,23 @@
             <span class="practice-picker-count" id="pll-practice-pool-count" title="Cases in practice pool">0</span>
           </div>
         </div>
+        <div class="side-nav-section oll2-only practice-only" id="oll2-practice-picker" hidden>
+          <div class="practice-picker">
+            <div class="practice-picker-status" role="group" aria-label="Practice statuses">
+              <label class="practice-check practice-check-status" title="Not learned"><input type="checkbox" data-oll2-practice-status="red" /><span class="pip red" aria-hidden="true"></span></label>
+              <label class="practice-check practice-check-status" title="Learning"><input type="checkbox" data-oll2-practice-status="orange" /><span class="pip orange" aria-hidden="true"></span></label>
+              <label class="practice-check practice-check-status" title="Learned"><input type="checkbox" data-oll2-practice-status="green" /><span class="pip green" aria-hidden="true"></span></label>
+            </div>
+            <span class="practice-picker-sep" aria-hidden="true"></span>
+            <div class="practice-picker-groups" role="group" aria-label="Practice groups">
+              <label class="practice-check practice-check-group" data-oll2-practice-group-bar="oll2"><input type="checkbox" data-oll2-practice-group="oll2" /><span class="practice-check-label">2x2 OLL</span><span class="nav-chip-bar" aria-hidden="true"><span class="nav-chip-seg red" data-seg="red"></span><span class="nav-chip-seg orange" data-seg="orange"></span><span class="nav-chip-seg green" data-seg="green"></span></span></label>
+            </div>
+          </div>
+          <div class="side-nav-sep" aria-hidden="true"></div>
+          <div class="practice-picker-end">
+            <span class="practice-picker-count" id="oll2-practice-pool-count" title="Cases in practice pool">0</span>
+          </div>
+        </div>
       </div>
       <button type="button" class="side-nav-tab" id="btn-side-nav" aria-expanded="false" aria-controls="side-nav-panel" title="Groups (G)" aria-label="Show groups panel">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
@@ -212,6 +249,9 @@
       </main>
       <main id="trainer-pll" data-trainer-panel="pll" role="tabpanel" aria-labelledby="tab-pll" hidden>
         <div id="pll-root"></div>
+      </main>
+      <main id="trainer-oll2" data-trainer-panel="oll2" role="tabpanel" aria-labelledby="tab-oll2" hidden>
+        <div id="oll2-root"></div>
       </main>
     </div>
   </div>
@@ -232,6 +272,15 @@
         <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
       </button>
       <button type="button" class="practice-order-opt" data-pll-practice-order="fixed" aria-pressed="false" title="Fixed order" aria-label="Fixed order">
+        <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="practice-order-switch oll2-only" id="oll2-practice-order-switch" data-mode="shuffle" role="group" aria-label="Practice order">
+      <span class="practice-order-thumb" aria-hidden="true"></span>
+      <button type="button" class="practice-order-opt" data-oll2-practice-order="shuffle" aria-pressed="true" title="Shuffled" aria-label="Shuffled">
+        <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="practice-order-opt" data-oll2-practice-order="fixed" aria-pressed="false" title="Fixed order" aria-label="Fixed order">
         <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
       </button>
     </div>
@@ -264,6 +313,37 @@
         <span class="modal-actions-spacer"></span>
         <button type="button" class="btn btn-ghost btn-icon" id="alg-modal-cancel" title="Cancel" aria-label="Cancel"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         <button type="button" class="btn btn-primary btn-icon" id="alg-modal-save" title="Add" aria-label="Add"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="oll-case-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="oll-case-modal-title">
+    <div class="modal-backdrop" id="oll-case-modal-backdrop"></div>
+    <div class="modal-panel">
+      <h3 id="oll-case-modal-title">Edit case</h3>
+      <label>
+        Setup
+        <input type="text" id="oll-case-setup" placeholder="Setup moves" autocomplete="off" />
+      </label>
+      <label>
+        Hint
+        <textarea id="oll-case-hint" rows="3" placeholder="Optional note shown under the diagram"></textarea>
+      </label>
+      <div class="pll-case-rot-field">
+        <span class="pll-case-rot-label">Diagram orientation</span>
+        <p class="pll-case-rot-hint">Turns the diagram before a starred algorithm that starts with y, y′ or y2.</p>
+        <div class="pll-case-rot-switch" id="oll-case-rot-switch" role="group" aria-label="Diagram orientation">
+          <button type="button" class="practice-order-opt" data-oll-case-rot="0" aria-pressed="true">0°</button>
+          <button type="button" class="practice-order-opt" data-oll-case-rot="90" aria-pressed="false">90°</button>
+          <button type="button" class="practice-order-opt" data-oll-case-rot="180" aria-pressed="false">180°</button>
+          <button type="button" class="practice-order-opt" data-oll-case-rot="270" aria-pressed="false">270°</button>
+        </div>
+        <figure class="pll-case-preview" id="oll-case-preview" aria-hidden="true"></figure>
+      </div>
+      <div class="modal-actions">
+        <span class="modal-actions-spacer"></span>
+        <button type="button" class="btn btn-ghost btn-icon" id="oll-case-modal-cancel" title="Cancel" aria-label="Cancel"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-primary btn-icon" id="oll-case-modal-save" title="Save" aria-label="Save"><i class="fa-solid fa-check" aria-hidden="true"></i></button>
       </div>
     </div>
   </div>
@@ -679,6 +759,8 @@ function computeAlgOrder(raw, max = 1260) {
   let modalCase = null;
   let modalEditSlot = null;
   let hiddenModalCase = null;
+  let caseModalId = null;
+  let caseModalRot = 0;
   let practiceOn = false;
   let practiceIndex = 0;
   let practiceQueue = [];
@@ -742,6 +824,13 @@ function computeAlgOrder(raw, max = 1260) {
     c.discarded = c.discarded.map(String).filter(Boolean);
     if (c.status === "yellow") c.status = "orange";
     if (c.status !== "red" && c.status !== "orange" && c.status !== "green") c.status = "red";
+    c.hint = typeof c.hint === "string" ? c.hint.trim() : "";
+    if (!c.hint) delete c.hint;
+    if (typeof c.setupEdit !== "string") delete c.setupEdit;
+    else c.setupEdit = c.setupEdit.trim();
+    const baseRot = ((Number(c.baseRot) || 0) % 360 + 360) % 360;
+    c.baseRot = baseRot === 90 || baseRot === 180 || baseRot === 270 ? baseRot : 0;
+    if (!c.baseRot) delete c.baseRot;
     // Drop legacy overlay maps if present
     delete c.algs;
     delete c.orders;
@@ -788,6 +877,18 @@ function computeAlgOrder(raw, max = 1260) {
     }
   }
 
+  function readOll2Edits() {
+    if (window.gabisTrainers && typeof window.gabisTrainers.exportOll2 === "function") {
+      return window.gabisTrainers.exportOll2();
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem("oll2-data-v1") || "{}");
+      return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+    } catch {
+      return {};
+    }
+  }
+
   function readF2lEdits() {
     if (window.gabisTrainers && typeof window.gabisTrainers.exportF2l === "function") {
       return window.gabisTrainers.exportF2l();
@@ -807,12 +908,16 @@ function computeAlgOrder(raw, max = 1260) {
     const pll = window.gabisTrainers && typeof window.gabisTrainers.exportPllSettings === "function"
       ? window.gabisTrainers.exportPllSettings()
       : {};
+    const oll2 = window.gabisTrainers && typeof window.gabisTrainers.exportOll2Settings === "function"
+      ? window.gabisTrainers.exportOll2Settings()
+      : {};
     return {
       showInserts: !!inserts.showInserts,
       practiceShuffle: !!practiceShuffle,
       practiceStatuses: [...document.querySelectorAll("[data-practice-status]:checked")].map((el) => el.dataset.practiceStatus),
       practiceGroups: [...document.querySelectorAll("[data-practice-group]:checked")].map((el) => el.dataset.practiceGroup),
       ...pll,
+      ...oll2,
     };
   }
 
@@ -851,14 +956,18 @@ function computeAlgOrder(raw, max = 1260) {
     if (window.gabisTrainers && typeof window.gabisTrainers.applyPllSettings === "function") {
       window.gabisTrainers.applyPllSettings(settings);
     }
+    if (window.gabisTrainers && typeof window.gabisTrainers.applyOll2Settings === "function") {
+      window.gabisTrainers.applyOll2Settings(settings);
+    }
   }
 
   function exportableState() {
     return {
       ...ollFileState(),
-      version: 6,
+      version: 7,
       f2l: readF2lEdits(),
       pll: readPllEdits(),
+      oll2: readOll2Edits(),
       settings: currentSettings(),
     };
   }
@@ -944,8 +1053,9 @@ function computeAlgOrder(raw, max = 1260) {
         const b = baseMap[k];
         const c = next.cases[k];
         if (!c.name) c.name = b.name;
-        if (b.setup != null) c.setup = b.setup;
-        else if (!c.setup) c.setup = b.setup;
+        const sourceSetup = (ollById[k] && ollById[k].setup) || b.setup || "";
+        if (typeof c.setupEdit === "string") c.setup = c.setupEdit;
+        else c.setup = sourceSetup || c.setup || "";
         if (!c.group) c.group = b.group;
         if (!c.primary || !c.primary.alg) c.primary = b.primary;
         if (c.secondary == null && b.secondary) c.secondary = b.secondary;
@@ -1106,6 +1216,7 @@ function computeAlgOrder(raw, max = 1260) {
         const parsed = JSON.parse(reader.result);
         const hasF2l = parsed && Object.prototype.hasOwnProperty.call(parsed, "f2l");
         const hasPll = parsed && Object.prototype.hasOwnProperty.call(parsed, "pll");
+        const hasOll2 = parsed && Object.prototype.hasOwnProperty.call(parsed, "oll2");
         if (hasF2l) {
           if (!window.gabisTrainers || typeof window.gabisTrainers.normalizeF2l !== "function") {
             throw new Error("F2L trainer is not ready");
@@ -1118,9 +1229,16 @@ function computeAlgOrder(raw, max = 1260) {
           }
           window.gabisTrainers.normalizePll(parsed.pll);
         }
+        if (hasOll2) {
+          if (!window.gabisTrainers || typeof window.gabisTrainers.normalizeOll2 !== "function") {
+            throw new Error("2x2 OLL trainer is not ready");
+          }
+          window.gabisTrainers.normalizeOll2(parsed.oll2);
+        }
         applyParsedState(parsed);
         if (hasF2l) window.gabisTrainers.importF2l(parsed.f2l);
         if (hasPll) window.gabisTrainers.importPll(parsed.pll);
+        if (hasOll2) window.gabisTrainers.importOll2(parsed.oll2);
         if (parsed.settings) applyImportedSettings(parsed.settings);
         saveLocal();
         applyAll();
@@ -1292,6 +1410,19 @@ function computeAlgOrder(raw, max = 1260) {
     return wrap.querySelector("[data-alg-order]");
   }
 
+  function bakedOrder(text, raw) {
+    if (!text) return null;
+    const defaultAlg = text.dataset.algDefault || "";
+    const defaultOrderRaw = text.dataset.orderDefault;
+    const defaultOrder =
+      defaultOrderRaw != null &&
+      defaultOrderRaw !== "" &&
+      Number.isFinite(Number(defaultOrderRaw))
+        ? Number(defaultOrderRaw)
+        : null;
+    return raw === defaultAlg && defaultOrder != null ? defaultOrder : null;
+  }
+
   function ensureAlgOrderMeta(algRow, caseNum) {
     const text = algRow.querySelector("[data-alg-text]");
     const orderEl = ensureAlgLine(algRow);
@@ -1305,22 +1436,10 @@ function computeAlgOrder(raw, max = 1260) {
       text.dataset.algRaw = text.textContent.trim();
     }
     const raw = text.dataset.algRaw || "";
-    const computed = computeAlgOrder(raw);
     const storedOrder = readStoredOrder(data, slot);
-    const defaultAlg = text.dataset.algDefault || "";
-    const defaultOrderRaw = text.dataset.orderDefault;
-    const defaultOrder =
-      defaultOrderRaw != null &&
-      defaultOrderRaw !== "" &&
-      Number.isFinite(Number(defaultOrderRaw))
-        ? Number(defaultOrderRaw)
-        : null;
-    const order =
-      storedOrder != null
-        ? storedOrder
-        : raw === defaultAlg && defaultOrder != null
-          ? defaultOrder
-          : computed;
+    const known = bakedOrder(text, raw);
+    const computed = known != null ? known : computeAlgOrder(raw);
+    const order = storedOrder != null ? storedOrder : computed;
     orderEl.textContent = order != null ? String(order) : "?";
     const title =
       storedOrder != null
@@ -1392,7 +1511,8 @@ function computeAlgOrder(raw, max = 1260) {
     if (!svg) return;
     if (aufDeg != null) row.dataset.aufRot = String(normDeg(aufDeg));
     const manual = getManualRot(row);
-    const total = normDeg(Number(row.dataset.aufRot || 0) + manual);
+    const base = normDeg(ensure(row.dataset.case).baseRot);
+    const total = normDeg(base + Number(row.dataset.aufRot || 0) + manual);
     const rot = "rotate(" + total + "deg)";
     svg.style.transform = rot;
     document
@@ -1885,7 +2005,9 @@ function computeAlgOrder(raw, max = 1260) {
             const id = String(c.id || c.num);
             const data = caseMap[id] || normalizeCase({ num: Number(id) });
             const name = data.name || c.name || "";
-            const setup = c.setup || data.setup || "";
+            const setup =
+              typeof data.setupEdit === "string" ? data.setupEdit : c.setup || data.setup || "";
+            const hint = typeof data.hint === "string" ? data.hint.trim() : "";
             const primary = data.primary || { alg: "" };
             const secondary = data.secondary;
             return (
@@ -1910,19 +2032,21 @@ function computeAlgOrder(raw, max = 1260) {
               '<div class="inline-box setup-box"><span class="inline-label" title="Setup"><i class="fa-solid fa-shuffle" aria-hidden="true"></i><span class="sr-only">Setup</span></span><span class="inline-value alg">' +
               escHtml(setup) +
               "</span></div>" +
+              '<figure class="diagram">' +
               '<div class="diagram-tools screen-only">' +
               '<button type="button" class="btn-rotate" data-rotate="-90" title="Rotate 90° left" aria-label="Rotate diagram 90 degrees counter-clockwise"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>' +
               '<button type="button" class="btn-rotate" data-rotate="90" title="Rotate 90° right" aria-label="Rotate diagram 90 degrees clockwise"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>' +
               "</div>" +
-              '<figure class="diagram">' +
               c.svg +
               "</figure>" +
+              (hint ? hintBoxHtml(hint) : "") +
               '<div class="alg-list" data-alg-list>' +
               builtinAlgRow("primary", primary, true) +
               builtinAlgRow("secondary", secondary, false) +
               "</div>" +
               '<div class="card-actions screen-only">' +
               '<button type="button" class="btn-card-quiet btn-show-hidden" data-show-hidden hidden title="Show hidden algorithms" aria-label="Show hidden algorithms"><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="n" data-hidden-count>0</span></button>' +
+              '<button type="button" class="btn-card-quiet" data-edit-case title="Edit case" aria-label="Edit case"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button>' +
               '<button type="button" class="btn-card-quiet btn-add-alg" data-add-alg title="Add algorithm" aria-label="Add algorithm">+</button>' +
               "</div></article>" +
               '<aside class="status-panel screen-only" aria-label="Learning status">' +
@@ -1957,6 +2081,7 @@ function computeAlgOrder(raw, max = 1260) {
   function applyAll() {
     document.querySelectorAll("#trainer-oll .case-row").forEach((row) => {
       syncCustomRows(row);
+      syncCaseFace(row);
       applyStatus(row);
       applyAlgOrder(row, false);
       bindRow(row);
@@ -2227,7 +2352,7 @@ function computeAlgOrder(raw, max = 1260) {
       });
       return;
     }
-    if (root.id === "practice-picker" || root.id === "pll-practice-picker") {
+    if (root.id === "practice-picker" || root.id === "pll-practice-picker" || root.id === "oll2-practice-picker") {
       root.querySelectorAll(".practice-check-group").forEach((chip) => {
         chip.style.width = "100%";
         const bar = chip.querySelector(".nav-chip-bar");
@@ -2286,6 +2411,8 @@ function computeAlgOrder(raw, max = 1260) {
         syncNavChipSizes("pll-anchors");
         syncNavChipSizes("practice-picker");
         syncNavChipSizes("pll-practice-picker");
+        syncNavChipSizes("oll2-anchors");
+        syncNavChipSizes("oll2-practice-picker");
       });
     }
   }
@@ -2408,8 +2535,14 @@ function computeAlgOrder(raw, max = 1260) {
         nudgeDiagramRotation(row, Number(rotBtn.dataset.rotate) || 0);
         return;
       }
+      if (e.target.closest(".diagram-tools")) return;
       if (e.target.closest(".diagram")) {
         resetDiagramRotation(row);
+        return;
+      }
+      const caseBtn = e.target.closest("[data-edit-case]");
+      if (caseBtn) {
+        openCaseModal(row.dataset.case);
         return;
       }
       const addBtn = e.target.closest("[data-add-alg]");
@@ -2427,6 +2560,103 @@ function computeAlgOrder(raw, max = 1260) {
         openModal(row.dataset.case, editBtn.dataset.edit);
       }
     });
+  }
+
+  function hintBoxHtml(hint) {
+    return (
+      '<div class="inline-box tip-box hint-box" data-oll-hint-box><span class="inline-label" title="Hint"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span class="sr-only">Hint</span></span><span class="inline-value" data-oll-hint>' +
+      escHtml(hint) +
+      "</span></div>"
+    );
+  }
+
+  function syncCaseFace(row) {
+    const data = ensure(row.dataset.case);
+    const source = ollById[row.dataset.case];
+    const setupEl = row.querySelector(".setup-box .inline-value");
+    if (setupEl) {
+      const sourceSetup = (source && source.setup) || "";
+      setupEl.textContent =
+        typeof data.setupEdit === "string" ? data.setupEdit : sourceSetup || data.setup || "";
+    }
+    const hint = typeof data.hint === "string" ? data.hint.trim() : "";
+    const box = row.querySelector("[data-oll-hint-box]");
+    if (!hint) {
+      if (box) box.remove();
+      return;
+    }
+    if (!box) {
+      const figure = row.querySelector(".diagram");
+      if (figure) figure.insertAdjacentHTML("afterend", hintBoxHtml(hint));
+      return;
+    }
+    const val = box.querySelector("[data-oll-hint]");
+    if (val) val.textContent = hint;
+  }
+
+  function syncCaseRotSwitch() {
+    const sw = document.getElementById("oll-case-rot-switch");
+    if (!sw) return;
+    sw.querySelectorAll("[data-oll-case-rot]").forEach((btn) => {
+      const on = Number(btn.dataset.ollCaseRot) === caseModalRot;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const svg = document.querySelector("#oll-case-preview .cube-svg");
+    if (svg) svg.style.transform = "rotate(" + caseModalRot + "deg)";
+  }
+
+  function openCaseModal(caseNum) {
+    const source = ollById[String(caseNum)];
+    const data = ensure(caseNum);
+    if (!source) return;
+    caseModalId = String(caseNum);
+    caseModalRot = normDeg(data.baseRot);
+    if (caseModalRot !== 90 && caseModalRot !== 180 && caseModalRot !== 270) caseModalRot = 0;
+    const title = document.getElementById("oll-case-modal-title");
+    if (title) title.textContent = "Edit case · " + (data.name || source.name || ("#" + caseNum));
+    const setup = document.getElementById("oll-case-setup");
+    const hint = document.getElementById("oll-case-hint");
+    const sourceSetup = source.setup || "";
+    if (setup) setup.value = typeof data.setupEdit === "string" ? data.setupEdit : sourceSetup;
+    if (hint) hint.value = data.hint || "";
+    const preview = document.getElementById("oll-case-preview");
+    if (preview) preview.innerHTML = source.svg || "";
+    syncCaseRotSwitch();
+    const modal = document.getElementById("oll-case-modal");
+    modal?.classList.add("is-open");
+    modal?.setAttribute("aria-hidden", "false");
+    setTimeout(() => setup?.focus(), 30);
+  }
+
+  function closeCaseModal() {
+    caseModalId = null;
+    caseModalRot = 0;
+    const modal = document.getElementById("oll-case-modal");
+    modal?.classList.remove("is-open");
+    modal?.setAttribute("aria-hidden", "true");
+  }
+
+  function submitCaseModal() {
+    if (caseModalId == null) return;
+    const data = ensure(caseModalId);
+    const source = ollById[caseModalId];
+    const sourceSetup = (source && source.setup) || "";
+    const setup = (document.getElementById("oll-case-setup")?.value || "").trim();
+    const hint = (document.getElementById("oll-case-hint")?.value || "").trim();
+    if (setup === sourceSetup) delete data.setupEdit;
+    else data.setupEdit = setup;
+    data.setup = setup;
+    if (hint) data.hint = hint;
+    else delete data.hint;
+    data.baseRot = caseModalRot === 90 || caseModalRot === 180 || caseModalRot === 270 ? caseModalRot : 0;
+    if (!data.baseRot) delete data.baseRot;
+    saveLocal();
+    const row = document.querySelector('#trainer-oll .case-row[data-case="' + caseModalId + '"]');
+    if (row) {
+      syncCaseFace(row);
+      applyAlgOrder(row, false);
+    }
+    closeCaseModal();
   }
 
   function syncModalOrderFromAlg(force) {
@@ -2473,22 +2703,11 @@ function computeAlgOrder(raw, max = 1260) {
         fromDom?.textContent?.trim() ||
         "";
       if (input) input.value = algText;
-      const computed = computeAlgOrder(algText);
       const storedOrder = readStoredOrder(data, modalEditSlot);
-      const defaultAlg = fromDom?.dataset.algDefault || "";
-      const defaultOrder =
-        fromDom?.dataset.orderDefault != null &&
-        fromDom.dataset.orderDefault !== "" &&
-        Number.isFinite(Number(fromDom.dataset.orderDefault))
-          ? Number(fromDom.dataset.orderDefault)
-          : null;
+      const known = bakedOrder(fromDom, algText);
+      const computed = known != null ? known : computeAlgOrder(algText);
       if (orderInput) {
-        const shown =
-          storedOrder != null
-            ? storedOrder
-            : algText === defaultAlg && defaultOrder != null
-              ? defaultOrder
-              : computed;
+        const shown = storedOrder != null ? storedOrder : computed;
         orderInput.value = shown != null ? String(shown) : "";
         orderInput.dataset.manual = storedOrder != null ? "1" : "0";
       }
@@ -2669,13 +2888,23 @@ function computeAlgOrder(raw, max = 1260) {
   }
 
   function setTrainer(id) {
-    if (id !== "oll" && id !== "f2l" && id !== "pll") return;
+    if (id !== "oll" && id !== "f2l" && id !== "pll" && id !== "oll2") return;
     if (document.body.dataset.trainer === id) return;
     if (id !== "oll" && practiceOn) exitPractice();
     if (id !== "pll" && window.gabisTrainers && typeof window.gabisTrainers.pllExitPractice === "function") {
       window.gabisTrainers.pllExitPractice();
     }
+    if (id !== "oll2" && window.gabisTrainers && typeof window.gabisTrainers.oll2ExitPractice === "function") {
+      window.gabisTrainers.oll2ExitPractice();
+    }
     document.body.dataset.trainer = id;
+    document.querySelectorAll(".case-search-results").forEach((list) => {
+      list.hidden = true;
+      list.innerHTML = "";
+    });
+    document.querySelectorAll(".case-search input").forEach((input) => {
+      input.setAttribute("aria-expanded", "false");
+    });
     document.querySelectorAll(".trainer-tab").forEach((tab) => {
       const on = tab.dataset.trainer === id;
       tab.classList.toggle("is-active", on);
@@ -2692,6 +2921,7 @@ function computeAlgOrder(raw, max = 1260) {
       syncNavChipSizes("anchors-nav");
       syncNavChipSizes("f2l-anchors");
       syncNavChipSizes("pll-anchors");
+      syncNavChipSizes("oll2-anchors");
     });
   }
 
@@ -2750,8 +2980,10 @@ function computeAlgOrder(raw, max = 1260) {
 
   function syncJumpPlaceholders() {
     const short = window.matchMedia("(max-width: 600px)").matches;
-    const input = document.getElementById("global-case-search");
-    if (input) input.placeholder = short ? "Jump" : "Jump to case…";
+    const three = document.getElementById("global-case-search");
+    const two = document.getElementById("oll2-case-search");
+    if (three) three.placeholder = short ? "3x3 case" : "Jump to 3x3 case";
+    if (two) two.placeholder = short ? "2x2 case" : "Jump to 2x2 case";
   }
 
   function bindGlobal() {
@@ -2776,6 +3008,9 @@ function computeAlgOrder(raw, max = 1260) {
         if (practiceOn) exitPractice();
         if (window.gabisTrainers && typeof window.gabisTrainers.pllExitPractice === "function") {
           window.gabisTrainers.pllExitPractice();
+        }
+        if (window.gabisTrainers && typeof window.gabisTrainers.oll2ExitPractice === "function") {
+          window.gabisTrainers.oll2ExitPractice();
         }
         scrollToId(id, a.classList.contains("nav-chip") ? 180 : 240);
         history.pushState(null, "", "#" + id);
@@ -2813,15 +3048,21 @@ function computeAlgOrder(raw, max = 1260) {
     document.getElementById("notation-modal-backdrop")?.addEventListener("click", closeNotationModal);
     document.getElementById("notation-modal-close")?.addEventListener("click", closeNotationModal);
     document.getElementById("practice-prev")?.addEventListener("click", () => {
-      if (document.body.dataset.trainer === "pll") window.gabisTrainers?.pllPracticeStep?.(-1);
+      const trainer = document.body.dataset.trainer;
+      if (trainer === "pll") window.gabisTrainers?.pllPracticeStep?.(-1);
+      else if (trainer === "oll2") window.gabisTrainers?.oll2PracticeStep?.(-1);
       else practiceStep(-1);
     });
     document.getElementById("practice-next")?.addEventListener("click", () => {
-      if (document.body.dataset.trainer === "pll") window.gabisTrainers?.pllPracticeStep?.(1);
+      const trainer = document.body.dataset.trainer;
+      if (trainer === "pll") window.gabisTrainers?.pllPracticeStep?.(1);
+      else if (trainer === "oll2") window.gabisTrainers?.oll2PracticeStep?.(1);
       else practiceStep(1);
     });
     document.getElementById("practice-exit")?.addEventListener("click", () => {
-      if (document.body.dataset.trainer === "pll") window.gabisTrainers?.pllExitPractice?.();
+      const trainer = document.body.dataset.trainer;
+      if (trainer === "pll") window.gabisTrainers?.pllExitPractice?.();
+      else if (trainer === "oll2") window.gabisTrainers?.oll2ExitPractice?.();
       else exitPractice();
     });
     document.getElementById("practice-picker")?.addEventListener("change", (e) => {
@@ -2864,11 +3105,15 @@ function computeAlgOrder(raw, max = 1260) {
         setSideNavOpen(false);
         closeAllStatusPanels();
         closeModal();
+        closeCaseModal();
         closeHiddenModal();
         closeNotationModal();
         if (practiceOn) exitPractice();
         if (window.gabisTrainers && typeof window.gabisTrainers.pllExitPractice === "function") {
           window.gabisTrainers.pllExitPractice();
+        }
+        if (window.gabisTrainers && typeof window.gabisTrainers.oll2ExitPractice === "function") {
+          window.gabisTrainers.oll2ExitPractice();
         }
         return;
       }
@@ -2907,9 +3152,16 @@ function computeAlgOrder(raw, max = 1260) {
           setTrainer("pll");
           return;
         }
+        if (key === "2") {
+          e.preventDefault();
+          setTrainer("oll2");
+          return;
+        }
         if (key === "j") {
-          const jump = document.getElementById("global-case-search");
-          if (jump && !jump.disabled && jump.offsetParent !== null) {
+          const jump = [...document.querySelectorAll("#global-case-search, #oll2-case-search")].find(
+            (el) => !el.disabled && el.offsetParent !== null
+          );
+          if (jump) {
             e.preventDefault();
             jump.focus();
             jump.select();
@@ -2922,6 +3174,7 @@ function computeAlgOrder(raw, max = 1260) {
           applyFilter();
           window.gabisTrainers?.clearF2lFilters?.();
           window.gabisTrainers?.clearPllFilters?.();
+          window.gabisTrainers?.clearOll2Filters?.();
           return;
         }
         if (key === "g") {
@@ -2929,6 +3182,17 @@ function computeAlgOrder(raw, max = 1260) {
           setSideNavOpen(!document.body.classList.contains("side-nav-open"));
           return;
         }
+      }
+      if (document.body.dataset.trainer === "oll2" && window.gabisTrainers?.oll2PracticeOn?.()) {
+        if (typing) return;
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          window.gabisTrainers.oll2PracticeStep(-1);
+        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          e.preventDefault();
+          window.gabisTrainers.oll2PracticeStep(1);
+        }
+        return;
       }
       if (document.body.dataset.trainer === "pll" && window.gabisTrainers?.pllPracticeOn?.()) {
         if (typing) return;
@@ -3006,6 +3270,15 @@ function computeAlgOrder(raw, max = 1260) {
     });
 
     document.getElementById("alg-modal-cancel")?.addEventListener("click", closeModal);
+    document.getElementById("oll-case-modal-cancel")?.addEventListener("click", closeCaseModal);
+    document.getElementById("oll-case-modal-backdrop")?.addEventListener("click", closeCaseModal);
+    document.getElementById("oll-case-modal-save")?.addEventListener("click", submitCaseModal);
+    document.getElementById("oll-case-rot-switch")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-oll-case-rot]");
+      if (!btn) return;
+      caseModalRot = Number(btn.dataset.ollCaseRot) || 0;
+      syncCaseRotSwitch();
+    });
     document.getElementById("alg-modal-backdrop")?.addEventListener("click", closeModal);
     document.getElementById("alg-modal-save")?.addEventListener("click", submitModal);
     document.getElementById("alg-modal-hide")?.addEventListener("click", hideModalAlg);
@@ -3050,7 +3323,7 @@ function computeAlgOrder(raw, max = 1260) {
   function visibleGroupNavChips() {
     const trainer = document.body.dataset.trainer || "oll";
     const navId =
-      trainer === "f2l" ? "f2l-anchors" : trainer === "pll" ? "pll-anchors" : trainer === "oll" ? "anchors-nav" : "";
+      trainer === "f2l" ? "f2l-anchors" : trainer === "pll" ? "pll-anchors" : trainer === "oll2" ? "oll2-anchors" : trainer === "oll" ? "anchors-nav" : "";
     const nav = navId ? document.getElementById(navId) : null;
     if (!nav) return [];
     return [...nav.querySelectorAll("a.nav-chip[href^='#']")].filter((chip) => {
@@ -3082,7 +3355,7 @@ function computeAlgOrder(raw, max = 1260) {
 
   function syncCurrentGroupAnchor() {
     const trainer = document.body.dataset.trainer || "oll";
-    const navId = trainer === "f2l" ? "f2l-anchors" : trainer === "pll" ? "pll-anchors" : trainer === "oll" ? "anchors-nav" : "";
+    const navId = trainer === "f2l" ? "f2l-anchors" : trainer === "pll" ? "pll-anchors" : trainer === "oll2" ? "oll2-anchors" : trainer === "oll" ? "anchors-nav" : "";
     document.querySelectorAll("a.nav-chip.is-current").forEach((chip) => {
       chip.classList.remove("is-current");
       chip.removeAttribute("aria-current");
@@ -3160,6 +3433,16 @@ function computeAlgOrder(raw, max = 1260) {
         group: "",
         thumb: "",
       },
+      {
+        key: "trainer-oll2",
+        kind: "trainer",
+        trainer: "oll2",
+        no: "2x2",
+        name: "",
+        title: "2x2 OLL",
+        group: "",
+        thumb: "",
+      },
     ];
     const ollGroups = Object.fromEntries(
       (ollSource.groups || []).map((g) => [g.id, g.label || g.id])
@@ -3205,12 +3488,38 @@ function computeAlgOrder(raw, max = 1260) {
         });
       });
     }
+    try {
+      const oll2El = document.getElementById("oll2-source");
+      const oll2 = oll2El && oll2El.textContent.trim() ? JSON.parse(oll2El.textContent) : null;
+      if (oll2) {
+        const oll2Groups = Object.fromEntries(
+          (oll2.groups || []).map((g) => [g.id, g.label || g.id])
+        );
+        (oll2.cases || []).forEach((c) => {
+          const id = String(c.id || "");
+          const title = c.name || id;
+          const group = oll2Groups[c.group] || c.group || "";
+          entries.push({
+            key: "oll2-" + id,
+            kind: "case",
+            trainer: "oll2",
+            domId: "oll2-" + id,
+            id,
+            no: "",
+            name: title,
+            title,
+            group,
+            thumb: jumpThumb(c.svg),
+          });
+        });
+      }
+    } catch (err) {
+      console.error(err);
+    }
     return entries;
   }
 
-  function bindGlobalCaseSearch() {
-    const input = document.getElementById("global-case-search");
-    const results = document.getElementById("global-case-search-results");
+  function bindCaseSearch(input, results, scope) {
     if (!input || !results) return;
     let active = -1;
     let matches = [];
@@ -3366,6 +3675,9 @@ function computeAlgOrder(raw, max = 1260) {
       }
       const scored = [];
       jumpEntries().forEach((c) => {
+        if (c.kind !== "case") return;
+        const is2x2 = c.trainer === "oll2";
+        if (scope === "2x2" ? !is2x2 : is2x2) return;
         const hit = scoreJumpEntry(c, raw);
         if (!hit) return;
         scored.push({ c, rank: hit.rank, pos: hit.pos, len: hit.len });
@@ -3419,6 +3731,19 @@ function computeAlgOrder(raw, max = 1260) {
     input.addEventListener("blur", () => {
       window.setTimeout(hide, 120);
     });
+  }
+
+  function bindGlobalCaseSearch() {
+    bindCaseSearch(
+      document.getElementById("global-case-search"),
+      document.getElementById("global-case-search-results"),
+      "3x3"
+    );
+    bindCaseSearch(
+      document.getElementById("oll2-case-search"),
+      document.getElementById("oll2-case-search-results"),
+      "2x2"
+    );
   }
 
   window.gabisCube = { computeAlgOrder };
@@ -5399,5 +5724,7 @@ function computeAlgOrder(raw, max = 1260) {
 })();
 
 </script>
+<script type="application/json" id="oll2-source">{"version":1,"groups":[{"id":"oll2","label":"2x2 OLL"}],"cases":[{"id":"sune","name":"Sune","group":"oll2","probability":"4/27","alg":"R U R\u0027 U R U2 R\u0027","alt":"R U R2 U\u0027 R2 U R","setup":"R U2 R\u0027 U\u0027 R U\u0027 R\u0027","analogue":"27","svg":"\u003csvg class=\u0027cube-svg\u0027 xmlns=\u0027http://www.w3.org/2000/svg\u0027 width=\u0027200\u0027 height=\u0027200\u0027 viewBox=\u0027-0.9 -0.9 1.8 1.8\u0027\u003e\u003cg style=\u0027stroke-width:0.1;stroke-linejoin:round;opacity:1\u0027\u003e\u003cpolygon fill=\u0027#000000\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52222,-0.52222 0.52222,-0.52222 0.52222,0.52222 -0.52222,0.52222\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:0.5;stroke-width:0;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,-0.52778 -0.02750,-0.52778 -0.02750,-0.02750 -0.52778,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,-0.52778 0.52778,-0.52778 0.52778,-0.02750 0.02750,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,0.02750 -0.02750,0.02750 -0.02750,0.52778 -0.52778,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,0.02750 0.52778,0.02750 0.52778,0.52778 0.02750,0.52778\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:1;stroke-width:0.02;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54406,0.55441 -0.01800,0.55441 -0.01260,0.71839 -0.50805,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,0.55441 0.54330,0.55441 0.50728,0.71839 0.01260,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54330,-0.55441 -0.01800,-0.55441 -0.01260,-0.71839 -0.50728,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,-0.55441 0.54406,-0.55441 0.50805,-0.71839 0.01260,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,-0.54330 -0.55441,-0.01800 -0.71839,-0.01260 -0.71839,-0.50728\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,0.01800 -0.55441,0.54406 -0.71839,0.50805 -0.71839,0.01260\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,-0.54406 0.55441,-0.01800 0.71839,-0.01260 0.71839,-0.50805\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,0.01800 0.55441,0.54330 0.71839,0.50728 0.71839,0.01260\u0027/\u003e\u003c/g\u003e\u003c/svg\u003e"},{"id":"anti-sune","name":"Anti-Sune","group":"oll2","probability":"4/27","alg":"R U2 R\u0027 U\u0027 R U\u0027 R\u0027","alt":"y L\u0027 U\u0027 L U\u0027 L\u0027 U2 L","setup":"R U R\u0027 U R U2 R\u0027 y\u0027","analogue":"26","svg":"\u003csvg class=\u0027cube-svg\u0027 xmlns=\u0027http://www.w3.org/2000/svg\u0027 width=\u0027200\u0027 height=\u0027200\u0027 viewBox=\u0027-0.9 -0.9 1.8 1.8\u0027\u003e\u003cg style=\u0027stroke-width:0.1;stroke-linejoin:round;opacity:1\u0027\u003e\u003cpolygon fill=\u0027#000000\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52222,0.52222 -0.52222,-0.52222 0.52222,-0.52222 0.52222,0.52222\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:0.5;stroke-width:0;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,0.52778 -0.52778,0.02750 -0.02750,0.02750 -0.02750,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,-0.02750 -0.52778,-0.52778 -0.02750,-0.52778 -0.02750,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,0.52778 0.02750,0.02750 0.52778,0.02750 0.52778,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,-0.02750 0.02750,-0.52778 0.52778,-0.52778 0.52778,-0.02750\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:1;stroke-width:0.02;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,0.54406 0.55441,0.01800 0.71839,0.01260 0.71839,0.50805\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,-0.01800 0.55441,-0.54330 0.71839,-0.50728 0.71839,-0.01260\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,0.54330 -0.55441,0.01800 -0.71839,0.01260 -0.71839,0.50728\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,-0.01800 -0.55441,-0.54406 -0.71839,-0.50805 -0.71839,-0.01260\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54330,0.55441 -0.01800,0.55441 -0.01260,0.71839 -0.50728,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,0.55441 0.54406,0.55441 0.50805,0.71839 0.01260,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54406,-0.55441 -0.01800,-0.55441 -0.01260,-0.71839 -0.50805,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,-0.55441 0.54330,-0.55441 0.50728,-0.71839 0.01260,-0.71839\u0027/\u003e\u003c/g\u003e\u003c/svg\u003e"},{"id":"h","name":"H","group":"oll2","probability":"2/27","alg":"R2 U2 R U2 R2","alt":"R2 U2 R\u0027 U2 R2","setup":"R2 U2 R\u0027 U2 R2","analogue":"21","svg":"\u003csvg class=\u0027cube-svg\u0027 xmlns=\u0027http://www.w3.org/2000/svg\u0027 width=\u0027200\u0027 height=\u0027200\u0027 viewBox=\u0027-0.9 -0.9 1.8 1.8\u0027\u003e\u003cg style=\u0027stroke-width:0.1;stroke-linejoin:round;opacity:1\u0027\u003e\u003cpolygon fill=\u0027#000000\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52222,-0.52222 0.52222,-0.52222 0.52222,0.52222 -0.52222,0.52222\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:0.5;stroke-width:0;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,-0.52778 -0.02750,-0.52778 -0.02750,-0.02750 -0.52778,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,-0.52778 0.52778,-0.52778 0.52778,-0.02750 0.02750,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,0.02750 -0.02750,0.02750 -0.02750,0.52778 -0.52778,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,0.02750 0.52778,0.02750 0.52778,0.52778 0.02750,0.52778\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:1;stroke-width:0.02;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54406,0.55441 -0.01800,0.55441 -0.01260,0.71839 -0.50805,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,0.55441 0.54330,0.55441 0.50728,0.71839 0.01260,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54330,-0.55441 -0.01800,-0.55441 -0.01260,-0.71839 -0.50728,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,-0.55441 0.54406,-0.55441 0.50805,-0.71839 0.01260,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,-0.54330 -0.55441,-0.01800 -0.71839,-0.01260 -0.71839,-0.50728\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,0.01800 -0.55441,0.54406 -0.71839,0.50805 -0.71839,0.01260\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,-0.54406 0.55441,-0.01800 0.71839,-0.01260 0.71839,-0.50805\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,0.01800 0.55441,0.54330 0.71839,0.50728 0.71839,0.01260\u0027/\u003e\u003c/g\u003e\u003c/svg\u003e"},{"id":"pi","name":"Pi","group":"oll2","probability":"4/27","alg":"F R U R\u0027 U\u0027 R U R\u0027 U\u0027 F\u0027","alt":"R U\u0027 R2 U R2 U R2 U\u0027 R","setup":"F (U R U\u0027 R\u0027) (U R U\u0027 R\u0027) F\u0027","analogue":"48","svg":"\u003csvg class=\u0027cube-svg\u0027 xmlns=\u0027http://www.w3.org/2000/svg\u0027 width=\u0027200\u0027 height=\u0027200\u0027 viewBox=\u0027-0.9 -0.9 1.8 1.8\u0027\u003e\u003cg style=\u0027stroke-width:0.1;stroke-linejoin:round;opacity:1\u0027\u003e\u003cpolygon fill=\u0027#000000\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52222,-0.52222 0.52222,-0.52222 0.52222,0.52222 -0.52222,0.52222\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:0.5;stroke-width:0;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,-0.52778 -0.02750,-0.52778 -0.02750,-0.02750 -0.52778,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,-0.52778 0.52778,-0.52778 0.52778,-0.02750 0.02750,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,0.02750 -0.02750,0.02750 -0.02750,0.52778 -0.52778,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,0.02750 0.52778,0.02750 0.52778,0.52778 0.02750,0.52778\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:1;stroke-width:0.02;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54406,0.55441 -0.01800,0.55441 -0.01260,0.71839 -0.50805,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,0.55441 0.54330,0.55441 0.50728,0.71839 0.01260,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54330,-0.55441 -0.01800,-0.55441 -0.01260,-0.71839 -0.50728,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,-0.55441 0.54406,-0.55441 0.50805,-0.71839 0.01260,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,-0.54330 -0.55441,-0.01800 -0.71839,-0.01260 -0.71839,-0.50728\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,0.01800 -0.55441,0.54406 -0.71839,0.50805 -0.71839,0.01260\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,-0.54406 0.55441,-0.01800 0.71839,-0.01260 0.71839,-0.50805\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,0.01800 0.55441,0.54330 0.71839,0.50728 0.71839,0.01260\u0027/\u003e\u003c/g\u003e\u003c/svg\u003e"},{"id":"u","name":"U","group":"oll2","probability":"4/27","alg":"F R U R\u0027 U\u0027 F\u0027","alt":"y2 F U R U\u0027 R\u0027 F\u0027","setup":"F U R U\u0027 R\u0027 F\u0027","analogue":"45","svg":"\u003csvg class=\u0027cube-svg\u0027 xmlns=\u0027http://www.w3.org/2000/svg\u0027 width=\u0027200\u0027 height=\u0027200\u0027 viewBox=\u0027-0.9 -0.9 1.8 1.8\u0027\u003e\u003cg style=\u0027stroke-width:0.1;stroke-linejoin:round;opacity:1\u0027\u003e\u003cpolygon fill=\u0027#000000\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52222,-0.52222 0.52222,-0.52222 0.52222,0.52222 -0.52222,0.52222\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:0.5;stroke-width:0;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,-0.52778 -0.02750,-0.52778 -0.02750,-0.02750 -0.52778,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,-0.52778 0.52778,-0.52778 0.52778,-0.02750 0.02750,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,0.02750 -0.02750,0.02750 -0.02750,0.52778 -0.52778,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,0.02750 0.52778,0.02750 0.52778,0.52778 0.02750,0.52778\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:1;stroke-width:0.02;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54406,0.55441 -0.01800,0.55441 -0.01260,0.71839 -0.50805,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,0.55441 0.54330,0.55441 0.50728,0.71839 0.01260,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54330,-0.55441 -0.01800,-0.55441 -0.01260,-0.71839 -0.50728,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,-0.55441 0.54406,-0.55441 0.50805,-0.71839 0.01260,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,-0.54330 -0.55441,-0.01800 -0.71839,-0.01260 -0.71839,-0.50728\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,0.01800 -0.55441,0.54406 -0.71839,0.50805 -0.71839,0.01260\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,-0.54406 0.55441,-0.01800 0.71839,-0.01260 0.71839,-0.50805\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,0.01800 0.55441,0.54330 0.71839,0.50728 0.71839,0.01260\u0027/\u003e\u003c/g\u003e\u003c/svg\u003e"},{"id":"t","name":"T","group":"oll2","probability":"4/27","alg":"R U R\u0027 U\u0027 R\u0027 F R F\u0027","alt":"U R U R\u0027 U\u0027 F\u0027 U\u0027 F","setup":"(R\u0027 F R F\u0027) (U R U\u0027 R\u0027)","analogue":"33","svg":"\u003csvg class=\u0027cube-svg\u0027 xmlns=\u0027http://www.w3.org/2000/svg\u0027 width=\u0027200\u0027 height=\u0027200\u0027 viewBox=\u0027-0.9 -0.9 1.8 1.8\u0027\u003e\u003cg style=\u0027stroke-width:0.1;stroke-linejoin:round;opacity:1\u0027\u003e\u003cpolygon fill=\u0027#000000\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52222,-0.52222 0.52222,-0.52222 0.52222,0.52222 -0.52222,0.52222\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:0.5;stroke-width:0;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,-0.52778 -0.02750,-0.52778 -0.02750,-0.02750 -0.52778,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,-0.52778 0.52778,-0.52778 0.52778,-0.02750 0.02750,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,0.02750 -0.02750,0.02750 -0.02750,0.52778 -0.52778,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,0.02750 0.52778,0.02750 0.52778,0.52778 0.02750,0.52778\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:1;stroke-width:0.02;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54406,0.55441 -0.01800,0.55441 -0.01260,0.71839 -0.50805,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,0.55441 0.54330,0.55441 0.50728,0.71839 0.01260,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54330,-0.55441 -0.01800,-0.55441 -0.01260,-0.71839 -0.50728,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,-0.55441 0.54406,-0.55441 0.50805,-0.71839 0.01260,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,-0.54330 -0.55441,-0.01800 -0.71839,-0.01260 -0.71839,-0.50728\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,0.01800 -0.55441,0.54406 -0.71839,0.50805 -0.71839,0.01260\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,-0.54406 0.55441,-0.01800 0.71839,-0.01260 0.71839,-0.50805\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,0.01800 0.55441,0.54330 0.71839,0.50728 0.71839,0.01260\u0027/\u003e\u003c/g\u003e\u003c/svg\u003e"},{"id":"l","name":"L","group":"oll2","probability":"4/27","alg":"F\u0027 R U R\u0027 U\u0027 R\u0027 F R","alt":"U\u0027 y F\u0027 R U R\u0027 U\u0027 R\u0027 F R","setup":"(R U R\u0027 U\u0027) (R\u0027 F R F\u0027)","analogue":"37","svg":"\u003csvg class=\u0027cube-svg\u0027 xmlns=\u0027http://www.w3.org/2000/svg\u0027 width=\u0027200\u0027 height=\u0027200\u0027 viewBox=\u0027-0.9 -0.9 1.8 1.8\u0027\u003e\u003cg style=\u0027stroke-width:0.1;stroke-linejoin:round;opacity:1\u0027\u003e\u003cpolygon fill=\u0027#000000\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52222,0.52222 -0.52222,-0.52222 0.52222,-0.52222 0.52222,0.52222\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:0.5;stroke-width:0;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,0.52778 -0.52778,0.02750 -0.02750,0.02750 -0.02750,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.52778,-0.02750 -0.52778,-0.52778 -0.02750,-0.52778 -0.02750,-0.02750\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,0.52778 0.02750,0.02750 0.52778,0.02750 0.52778,0.52778\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.02750,-0.02750 0.02750,-0.52778 0.52778,-0.52778 0.52778,-0.02750\u0027/\u003e\u003c/g\u003e\u003cg style=\u0027opacity:1;stroke-opacity:1;stroke-width:0.02;stroke-linejoin:round\u0027\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,0.54406 0.55441,0.01800 0.71839,0.01260 0.71839,0.50805\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u00270.55441,-0.01800 0.55441,-0.54330 0.71839,-0.50728 0.71839,-0.01260\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,0.54330 -0.55441,0.01800 -0.71839,0.01260 -0.71839,0.50728\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.55441,-0.01800 -0.55441,-0.54406 -0.71839,-0.50805 -0.71839,-0.01260\u0027/\u003e\u003cpolygon fill=\u0027#F3D34E\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54330,0.55441 -0.01800,0.55441 -0.01260,0.71839 -0.50728,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,0.55441 0.54406,0.55441 0.50805,0.71839 0.01260,0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u0027-0.54406,-0.55441 -0.01800,-0.55441 -0.01260,-0.71839 -0.50805,-0.71839\u0027/\u003e\u003cpolygon fill=\u0027#2E3340\u0027 stroke=\u0027#000000\u0027 points=\u00270.01800,-0.55441 0.54330,-0.55441 0.50728,-0.71839 0.01260,-0.71839\u0027/\u003e\u003c/g\u003e\u003c/svg\u003e"}]}</script>
+<script src="oll2.js"></script>
 </body>
 </html>
